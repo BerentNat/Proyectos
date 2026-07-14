@@ -1,0 +1,91 @@
+{
+    "inicio": {
+        "texto": "Te encuentras en un secadero de yerba mate al caer la tarde. El aroma a humo y hojas secas impregna el aire. Un gurí corre asustado hacia la capuera gritando algo sobre una sombra entre los yuyos. El Pombero parece estar cerca...",
+        "opciones": [
+            {
+                "texto": "Seguir al gurí",
+                "destino": "seguir_guri"
+            },
+            {
+                "texto": "Quedarse en el secadero",
+                "destino": "quedarse"
+            }
+        ],
+        "imagen": "imagenes/inicio.jpeg"
+    },
+    "seguir_guri": {
+        "texto": "El monte se cierra a tu alrededor. Los yuyos te acarician las piernas mientras buscas al niño. De pronto, escuchas un silbido que hiela la sangre.",
+        "opciones": [
+            {
+                "texto": "Enfrentar la oscuridad",
+                "destino": "Enfrentar"
+            }
+        ],
+        "imagen": "imagenes/seguir_guri.jpg"
+    },
+    "quedarse": {
+        "texto": "El silencio del secadero es absoluto. Preparas un mate para calmar los nervios, pero sientes que alguien te observa desde la oscuridad.",
+        "opciones": [
+            {
+                "texto": "Prender la linterna hacia los fardos",
+                "destino": "iluminar_fardos"
+            },
+            {
+                "texto": "Servir un mate y esperar",
+                "destino": "ofrecer_mate"
+            }
+        ]
+    },
+    "Enfrentar": {
+        "texto": "Empuñas tu machete con fuerza, tragando el nudo en tu garganta. Apartas las gruesas hojas y avanzas directamente hacia el origen del silbido.",
+        "opciones": [
+            {
+                "texto": "Atacar a ciegas",
+                "destino": "atacar_sombra"
+            },
+            {
+                "texto": "Bajar el machete y hablar",
+                "destino": "hablar_sombra"
+            }
+        ]
+    },
+    "atacar_sombra": {
+        "texto": "Das un golpe ciego. El machete choca contra un viejo tronco. No hay nadie, solo el eco en la capuera. El monte te jugó una mala pasada.",
+        "opciones": []
+    },
+    "iluminar_fardos": {
+        "texto": "La luz amarilla parpadea y revela una sombra alta y distorsionada proyectándose sobre las bolsas de yerba. No hay nadie físico allí, pero la temperatura cae de golpe y el aire se vuelve denso, obligándote a dudar de tus propios sentidos.",
+        "opciones": [
+            {
+                "texto": "Apagar la linterna y no moverse",
+                "destino": "apagar_linterna"
+            }
+        ]
+    },
+    "apagar_linterna": {
+        "texto": "La oscuridad te envuelve de nuevo. Escuchas pasos pesados alejándose entre los yuyos. Sobreviviste a la noche en el secadero.",
+        "opciones": []
+    },
+    "preguntar_quien": {
+        "texto": "Compañía, susurra una voz ronca que no parece humana. El ambiente pierde su hostilidad y compartes el silencio con la entidad hasta el amanecer.",
+        "opciones": []
+    },
+    "Finges demencia": {
+        "texto": "sigues tomando mate en silencio",
+        "opciones": [
+            {
+                "texto": "fingir demencia",
+                "destino": "demencia"
+            }
+        ]
+    },
+    "Jugar al truco": {
+        "texto": "invitarlo a jugar una partida",
+        "opciones": [
+            {
+                "texto": "truco",
+                "destino": "ofrecer_mate"
+            }
+        ]
+    }
+}

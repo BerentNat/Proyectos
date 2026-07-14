@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVA | Aula Virtual de Aprendizaje Continuo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Confetti Canvas for Gamification Rewards -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-title">AVA</span>
+                    <span class="brand-subtitle">APRENDIZAJE CONTINUO</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Panel de Control</span>
+                </a>
+                <a href="#" class="nav-item" data-view="paths">
+                    <i data-lucide="map"></i>
+                    <span>Rutas de Aprendizaje</span>
+                </a>
+                <a href="#" class="nav-item" data-view="class-player" id="nav-class-player">
+                    <i data-lucide="play-circle"></i>
+                    <span>Clase en Curso</span>
+                </a>
+                <a href="#" class="nav-item" data-view="credentials">
+                    <i data-lucide="award"></i>
+                    <span>Certificados</span>
+                </a>
+            </nav>
+
+            <!-- User Gamification Mini-Card in Sidebar -->
+            <div class="user-status-sidebar">
+                <div class="user-info">
+                    <div class="avatar-ring">
+                        <div class="user-avatar" id="sidebar-avatar">U</div>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebar-username">Estudiante</span>
+                        <span class="user-rank" id="sidebar-userrank">Principiante</span>
+                    </div>
+                </div>
+                <div class="xp-progress-container">
+                    <div class="xp-labels">
+                        <span class="xp-current" id="sidebar-xp-text">0 XP</span>
+                        <span class="xp-level" id="sidebar-level-text">Nivel 1</span>
+                    </div>
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" id="sidebar-xp-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Buscar cursos, clases, proyectos..." id="search-input">
+                </div>
+                <div class="header-actions">
+                    <!-- Streak Fire Icon -->
+                    <div class="streak-badge" title="Racha de días de estudio consecutivos">
+                        <div class="streak-icon-container">
+                            <i data-lucide="flame" class="streak-flame"></i>
+                        </div>
+                        <span class="streak-count" id="header-streak">3 días</span>
+                    </div>
+
+                    <!-- XP Compact indicator -->
+                    <div class="header-xp-badge">
+                        <i data-lucide="sparkles"></i>
+                        <span id="header-xp">1,250 XP</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="theme-btn" id="theme-toggle" title="Cambiar tema">
+                        <i data-lucide="sun" id="theme-icon-sun"></i>
+                        <i data-lucide="moon" id="theme-icon-moon" class="hidden"></i>
+                    </button>
+
+                    <!-- Profile Dropdown -->
+                    <div class="profile-menu-trigger" id="profile-trigger">
+                        <div class="profile-pic">U</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- View Wrapper (Dynamic Content) -->
+            <section class="view-content" id="view-container">
+                <!-- JavaScript will inject views here -->
+            </section>
+        </main>
+    </div>
+
+    <!-- AI Tutor Helper Agent Bubble -->
+    <div class="ai-helper" id="ai-helper">
+        <div class="helper-bubble" id="helper-bubble">
+            <span class="helper-close" id="helper-close">&times;</span>
+            <p id="helper-text">¡Hola! Soy tu mentor virtual. ¿Listo para subir tu nivel hoy? Te recomiendo empezar con la Escuela de Frontend.</p>
+            <button class="helper-btn" id="helper-btn">Ver Recomendación</button>
+        </div>
+        <div class="helper-avatar" id="helper-avatar">
+            <div class="pulse-ring"></div>
+            <i data-lucide="bot"></i>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript Application logic -->
+    <script src="app.js"></script>
+</body>
+</html>

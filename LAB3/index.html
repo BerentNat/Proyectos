@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Virtual Accesible y Colaborativa</title>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Enlace de salto para navegación por teclado (Accesibilidad WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Contenedor para anuncios del lector de pantalla (Aria Live Region) -->
+  <div id="aria-announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Contenedor Principal de la Aplicación -->
+  <div class="app-container">
+
+    <!-- CABECERA DE LA PÁGINA -->
+    <header role="banner" class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon" aria-hidden="true">🎓</span>
+        <h1>Aula Virtual <span class="header-subtitle">Inclusiva & Colaborativa</span></h1>
+      </div>
+      <div class="user-profile-status" aria-label="Información del usuario">
+        <span class="user-avatar" aria-hidden="true">👤</span>
+        <div class="user-details">
+          <span class="user-name">Sofía Ramos</span>
+          <span class="user-role-badge"><span class="badge-icon" aria-hidden="true">🔍</span> Rol: Investigadora</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN Y CONTENIDO -->
+    <div class="main-layout">
+
+      <!-- MENÚ LATERAL DE NAVEGACIÓN -->
+      <nav aria-label="Menú principal de navegación" class="app-sidebar">
+        <ul role="menubar" class="sidebar-menu">
+          <li role="none">
+            <button id="nav-btn-actividades" role="menuitem" aria-current="page" class="nav-item active" onclick="switchView('actividades')">
+              <span class="nav-icon" aria-hidden="true">📋</span>
+              <span class="nav-text">Actividades Prácticas</span>
+            </button>
+          </li>
+          <li role="none">
+            <button id="nav-btn-cocreacion" role="menuitem" class="nav-item" onclick="switchView('cocreacion')">
+              <span class="nav-icon" aria-hidden="true">🤝</span>
+              <span class="nav-text">Zona de Co-creación</span>
+            </button>
+          </li>
+          <li role="none">
+            <button id="nav-btn-entregables" role="menuitem" class="nav-item" onclick="switchView('entregables')">
+              <span class="nav-icon" aria-hidden="true">📤</span>
+              <span class="nav-text">Centro de Entregables</span>
+            </button>
+          </li>
+          <li role="none">
+            <button id="nav-btn-foros" role="menuitem" class="nav-item" onclick="switchView('foros')">
+              <span class="nav-icon" aria-hidden="true">💬</span>
+              <span class="nav-text">Foros por Roles</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+      <main id="main-content" class="app-content" tabindex="-1">
+
+        <!-- 1. VISTA: ACTIVIDADES PRÁCTICAS -->
+        <section id="view-actividades" class="content-section active-view" aria-labelledby="actividades-heading">
+          <div class="section-header">
+            <h2 id="actividades-heading">Módulo de Actividades Prácticas</h2>
+            <p class="section-description">Consulta tus tareas, interactúa con el material accesible y aporta comentarios colaborativos.</p>
+          </div>
+
+          <div class="activities-grid">
+            <!-- Panel de Consignas (Izquierda) -->
+            <article class="activity-card" aria-labelledby="activity-title">
+              <div class="card-header-badge">
+                <span class="status-indicator-tag success-tag"><span class="badge-icon" aria-hidden="true">✓</span> Activa</span>
+                <span class="due-date-tag"><span class="badge-icon" aria-hidden="true">📅</span> Vence: 15 de Junio</span>
+              </div>
+              <h3 id="activity-title" class="activity-title-text">Caso de Estudio: Energías Renovables y Diseño Comunitario</h3>
+              
+              <div class="activity-consigna-body text-content">
+                <p><strong>Consigna:</strong> Analiza de forma colaborativa cómo implementar un sistema de energía solar en una comunidad rural de bajos recursos, considerando las limitaciones de infraestructura y propiciando la participación vecinal activa.</p>
+                
+                <h4>Preguntas Orientadoras:</h4>
+                <ol>
+                  <li>¿Qué metodologías de co-diseño comunitario resultan más efectivas para este caso?</li>
+                  <li>¿Cómo podemos mitigar los costes iniciales mediante economías circulares locales?</li>
+                  <li>¿De qué manera el rol del <em>Resumidor</em> en el foro de debate ayudará a sintetizar las soluciones planteadas?</li>
+                </ol>
+              </div>
+
+              <!-- Reproductores Multimedia Accesibles -->
+              <div class="accessible-media-container" aria-label="Material de apoyo multimedia accesible">
+                <h4>Material de Apoyo (Multimedios Accesibles)</h4>
+                
+                <!-- Video Player -->
+                <div class="custom-video-player" role="region" aria-label="Reproductor de video de introducción">
+                  <div class="video-screen" id="video-screen">
+                    <div class="video-visual-placeholder" id="video-placeholder">
+                      <span class="video-icon" aria-hidden="true">🎥</span>
+                      <p class="video-placeholder-text">Video: Introducción a Proyectos Comunitarios</p>
+                      <div class="simulated-captions" id="video-captions" aria-live="polite">CC: Presiona reproducir para iniciar la simulación.</div>
+                    </div>
+                  </div>
+                  <!-- Controles del Video -->
+                  <div class="player-controls">
+                    <button class="control-btn" id="video-play-btn" onclick="togglePlayVideo()" aria-label="Reproducir video de introducción">▶ Reproducir</button>
+                    <div class="progress-bar-container" aria-hidden="true">
+                      <div class="progress-bar" id="video-progress" style="width: 0%;"></div>
+                    </div>
+                    <button class="control-btn" id="video-cc-btn" onclick="toggleVideoCC()" aria-pressed="true" aria-label="Desactivar subtítulos">CC (Subtítulos)</button>
+                    <a href="javascript:void(0)" class="control-btn download-btn" onclick="downloadTranscript('video')" role="button" aria-label="Descargar transcripción de video en formato de texto">💾 Transcripción</a>
+                  </div>
+                </div>
+
+                <!-- Audio Player -->
+                <div class="custom-audio-player" role="region" aria-label="Reproductor de audio de apoyo">
+                  <div class="audio-info">
+                    <span class="audio-icon" aria-hidden="true">🔊</span>
+                    <div class="audio-meta">
+                      <p class="audio-title">Podcast: Metodologías de Co-diseño</p>
+                      <p class="audio-subtitle">Duración simulada: 1:30</p>
+                    </div>
+                  </div>
+                  <div class="audio-captions-box" id="audio-captions-box" aria-live="polite">
+                    <p class="audio-caption-text" id="audio-captions">CC: Grabación del docente explicando el marco conceptual.</p>
+                  </div>
+                  <!-- Controles del Audio -->
+                  <div class="player-controls">
+                    <button class="control-btn" id="audio-play-btn" onclick="togglePlayAudio()" aria-label="Reproducir podcast de co-diseño">▶ Reproducir</button>
+                    <div class="progress-bar-container" aria-hidden="true">
+                      <div class="progress-bar" id="audio-progress" style="width: 0%;"></div>
+                    </div>
+                    <button class="control-btn" id="audio-cc-btn" onclick="toggleAudioCC()" aria-pressed="true" aria-label="Desactivar subtítulos de audio">CC (Subtítulos)</button>
+                    <a href="javascript:void(0)" class="control-btn download-btn" onclick="downloadTranscript('audio')" role="button" aria-label="Descargar transcripción de audio en formato de texto">💾 Transcripción</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enlace rápido a entrega -->
+              <div class="card-footer-actions">
+                <button class="btn btn-primary" onclick="switchView('entregables')" aria-label="Ir al formulario para entregar esta actividad">Ir a Entregar Trabajo</button>
+              </div>
+            </article>
+
+            <!-- Feedback Asociado (Derecha / Aside) -->
+            <aside class="feedback-aside" aria-labelledby="feedback-heading">
+              <h3 id="feedback-heading"><span class="aside-icon" aria-hidden="true">💬</span> Feedback Colaborativo</h3>
+              <p class="aside-subtitle">Preguntas de compañeros y apoyo a soluciones.</p>
+
+              <!-- Lista de comentarios -->
+              <div class="comments-list" id="feedback-comments-list" aria-live="polite">
+                <!-- Comentario 1 -->
+                <div class="comment-card">
+                  <div class="comment-meta">
+                    <span class="comment-author">Carlos Mendoza</span>
+                    <span class="comment-role badge-redactor"><span aria-hidden="true">📝</span> Redactor</span>
+                  </div>
+                  <p class="comment-body">¿Deberíamos enfocar el análisis en baterías de litio o evaluar también alternativas de sodio?</p>
+                  <div class="comment-actions">
+                    <button class="like-btn" onclick="upvoteComment(1)" aria-label="Apoyar comentario de Carlos. Apoyos actuales: 4">
+                      👍 Apoyar <span class="like-count" id="like-count-1">4</span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Comentario 2 -->
+                <div class="comment-card">
+                  <div class="comment-meta">
+                    <span class="comment-author">Lucía Fernández</span>
+                    <span class="comment-role badge-cuestionadora"><span aria-hidden="true">❓</span> Cuestionadora</span>
+                  </div>
+                  <p class="comment-body">Sugiero que el análisis de costos incluya el mantenimiento preventivo local, que suele fallar en proyectos rurales.</p>
+                  <div class="comment-actions">
+                    <button class="like-btn" onclick="upvoteComment(2)" aria-label="Apoyar comentario de Lucía. Apoyos actuales: 7">
+                      👍 Apoyar <span class="like-count" id="like-count-2">7</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Formulario para agregar comentario -->
+              <form id="comment-form" class="comment-form" onsubmit="handleCommentSubmit(event)">
+                <h4 id="new-comment-heading">Añadir al Debate Colaborativo</h4>
+                
+                <div class="form-group">
+                  <label for="comment-role">Tu Rol en este comentario:</label>
+                  <select id="comment-role" required>
+                    <option value="Investigadora">🔍 Investigadora (Tu rol asignado)</option>
+                    <option value="Redactor">📝 Redactor</option>
+                    <option value="Cuestionador">❓ Cuestionador</option>
+                    <option value="Resumidor">📋 Resumidor</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="comment-text">Escribe tu aporte o duda:</label>
+                  <textarea id="comment-text" rows="3" required placeholder="Ej: Creo que podemos sumar un mapeo de recursos locales..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-secondary btn-block">Publicar Comentario</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+
+        <!-- 2. VISTA: ZONA DE CO-CREACIÓN (WIKI) -->
+        <section id="view-cocreacion" class="content-section" aria-labelledby="cocreacion-heading">
+          <div class="section-header">
+            <h2 id="cocreacion-heading">Zona de Co-creación: Wiki Grupal</h2>
+            <p class="section-description">Espacio interactivo simulado para la edición de documentos y mapas de ideas en tiempo real.</p>
+          </div>
+
+          <div class="cocreacion-container">
+            <!-- Barra de Estado de Colaboración -->
+            <div class="collab-status-bar" role="status" aria-live="polite">
+              <span class="pulse-indicator" aria-hidden="true"></span>
+              <strong>Colaboración en vivo activa:</strong> 
+              <span id="active-collaborators">Carlos (Redactor), Lucía (Cuestionadora) y tú (Investigadora) están editando.</span>
+            </div>
+
+            <!-- Panel de Notificaciones de Edición en Tiempo Real -->
+            <div id="live-edit-announcement" class="live-announcement-box" role="status" aria-live="polite">
+              <span class="info-icon" aria-hidden="true">[i]</span>
+              <span id="live-announcement-text">Comienza a editar para registrar tus aportaciones colaborativas.</span>
+            </div>
+
+            <div class="wiki-editor-grid">
+              <!-- Área de Edición -->
+              <div class="wiki-editor-main">
+                <div class="wiki-toolbar" role="toolbar" aria-label="Herramientas de edición de texto">
+                  <button class="toolbar-btn" onclick="insertWikiMarkup('# ')" aria-label="Insertar Encabezado Principal"><span class="btn-symbol" aria-hidden="true">H1</span> Encabezado</button>
+                  <button class="toolbar-btn" onclick="insertWikiMarkup('## ')" aria-label="Insertar Subencabezado"><span class="btn-symbol" aria-hidden="true">H2</span> Subtítulo</button>
+                  <button class="toolbar-btn" onclick="insertWikiMarkup('**')" aria-label="Insertar Texto en Negrita"><span class="btn-symbol" aria-hidden="true">B</span> Negrita</button>
+                  <button class="toolbar-btn" onclick="insertWikiMarkup('* ')" aria-label="Insertar Lista Viñetas"><span class="btn-symbol" aria-hidden="true">•</span> Lista</button>
+                  <button class="toolbar-btn" onclick="insertWikiMarkup('[Enlace](url)')" aria-label="Insertar Enlace de Internet"><span class="btn-symbol" aria-hidden="true">🔗</span> Enlace</button>
+                  <button class="toolbar-btn" id="wiki-simulate-btn" onclick="simulateCollabEdit()" aria-label="Simular aporte de otro estudiante en tiempo real">👥 Simular Aporte</button>
+                </div>
+
+                <div class="form-group">
+                  <label for="wiki-textarea">Editor Wiki (Soporta Markdown simple):</label>
+                  <textarea id="wiki-textarea" class="wiki-textarea" oninput="updateWikiPreview()" aria-describedby="wiki-editor-help"># Proyecto: Energías Renovables Rurales
+Integrantes: Grupo A
+
+## 1. Mapeo preliminar de Necesidades
+- Falta de energía estable para la refrigeración de medicamentos en la posta rural.
+- Costos de cableado tradicional demasiado elevados debido a la geografía montañosa.
+
+## 2. Propuestas del Equipo
+- **Propuesta Solar (Sofía/Investigadora):** Instalación de paneles fotovoltaicos modulares descentralizados con inversores accesibles.
+</textarea>
+                  <span id="wiki-editor-help" class="form-help-text">El contenido se guarda automáticamente en el almacenamiento de la sesión.</span>
+                </div>
+              </div>
+
+              <!-- Previsualización en Vivo del Documento -->
+              <div class="wiki-preview-panel" aria-label="Vista previa del documento editado">
+                <h3 class="preview-title">Previsualización del Documento</h3>
+                <div id="wiki-preview" class="wiki-preview-content text-content">
+                  <!-- Renderizado dinámico por JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 3. VISTA: CENTRO DE ENTREGABLES (FORMULARIO MULTIFORMATO) -->
+        <section id="view-entregables" class="content-section" aria-labelledby="entregables-heading">
+          <div class="section-header">
+            <h2 id="entregables-heading">Centro de Entregables (Diseño Universal)</h2>
+            <p class="section-description">Elige el formato que mejor se adapte a tus necesidades para presentar tu trabajo práctico.</p>
+          </div>
+
+          <div class="deliverables-container">
+            <form id="delivery-form" class="delivery-form" onsubmit="handleDeliverySubmit(event)">
+              
+              <!-- Selección de Actividad -->
+              <div class="form-group">
+                <label for="delivery-activity">Selecciona la Actividad:</label>
+                <select id="delivery-activity" required>
+                  <option value="caso-estudio">Caso de Estudio: Energías Renovables y Diseño Comunitario (Vence: 15/06)</option>
+                  <option value="foro-sintesis">Ensayo de Síntesis - Módulo 2 (Vence: 30/06)</option>
+                </select>
+              </div>
+
+              <!-- Selector de Formato de Entrega -->
+              <fieldset class="form-fieldset">
+                <legend>¿Cómo deseas presentar tu entrega?</legend>
+                <p class="fieldset-help">Selecciona una de las 4 opciones de formato accesibles.</p>
+                
+                <div class="format-options-grid">
+                  <div class="format-option">
+                    <input type="radio" name="delivery-format" id="format-text" value="text" checked onclick="switchDeliveryFormat('text')">
+                    <label for="format-text">
+                      <span class="format-icon" aria-hidden="true">✍️</span>
+                      <span class="format-title">Texto Redactado</span>
+                      <span class="format-desc">Escribe directamente en el editor accesible.</span>
+                    </label>
+                  </div>
+
+                  <div class="format-option">
+                    <input type="radio" name="delivery-format" id="format-file" value="file" onclick="switchDeliveryFormat('file')">
+                    <label for="format-file">
+                      <span class="format-icon" aria-hidden="true">📁</span>
+                      <span class="format-title">Documento Digital</span>
+                      <span class="format-desc">Sube un archivo Word, PDF o presentación.</span>
+                    </label>
+                  </div>
+
+                  <div class="format-option">
+                    <input type="radio" name="delivery-format" id="format-link" value="link" onclick="switchDeliveryFormat('link')">
+                    <label for="format-link">
+                      <span class="format-icon" aria-hidden="true">🔗</span>
+                      <span class="format-title">Enlace Externo</span>
+                      <span class="format-desc">Entrega a través de GitHub, Drive o video externo.</span>
+                    </label>
+                  </div>
+
+                  <div class="format-option">
+                    <input type="radio" name="delivery-format" id="format-audio" value="audio" onclick="switchDeliveryFormat('audio')">
+                    <label for="format-audio">
+                      <span class="format-icon" aria-hidden="true">🎙️</span>
+                      <span class="format-title">Audio Grabado</span>
+                      <span class="format-desc">Graba tu voz directamente desde el navegador.</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- PANEL DINÁMICO DE SUB-FORMULARIOS -->
+              <div class="delivery-dynamic-panels">
+
+                <!-- 1. Panel de Texto -->
+                <div id="panel-format-text" class="delivery-subpanel active-subpanel">
+                  <div class="form-group">
+                    <label for="delivery-text-content">Redacción de la Entrega:</label>
+                    <textarea id="delivery-text-content" rows="10" placeholder="Escribe aquí tu análisis detallado utilizando una estructura clara de párrafos..."></textarea>
+                  </div>
+                </div>
+
+                <!-- 2. Panel de Archivo -->
+                <div id="panel-format-file" class="delivery-subpanel">
+                  <div class="file-upload-zone" id="file-dropzone" role="region" aria-label="Zona de carga de archivos por arrastrar y soltar">
+                    <span class="upload-icon" aria-hidden="true">📤</span>
+                    <p>Arrastra tu archivo aquí o presiona el botón para examinar.</p>
+                    <p class="file-rules">(Formatos permitidos: .pdf, .docx, .odt - Máx. 10MB)</p>
+                    <input type="file" id="delivery-file-input" class="file-input-hidden" onchange="handleFileSelect(event)" aria-label="Seleccionar archivo desde el equipo">
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('delivery-file-input').click()">Examinar Archivos</button>
+                    <div id="selected-file-display" class="selected-file-display hidden" role="status" aria-live="polite">
+                      <span class="file-name-text" id="file-name-span"></span>
+                      <button type="button" class="remove-file-btn" onclick="clearSelectedFile()" aria-label="Quitar archivo seleccionado">✕ Quitar</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Panel de Enlace -->
+                <div id="panel-format-link" class="delivery-subpanel">
+                  <div class="form-group">
+                    <label for="delivery-link-input">Enlace al Entregable:</label>
+                    <input type="url" id="delivery-link-input" placeholder="https://github.com/tu-usuario/proyecto-renovables" aria-describedby="link-input-desc">
+                    <span id="link-input-desc" class="form-help-text">Asegúrate de que el enlace sea público o compártelo con permisos de lectura.</span>
+                  </div>
+                </div>
+
+                <!-- 4. Panel de Grabación de Audio -->
+                <div id="panel-format-audio" class="delivery-subpanel">
+                  <div class="audio-recorder-widget">
+                    <div class="recorder-visuals">
+                      <span id="recorder-mic-icon" class="recorder-mic" aria-hidden="true">🎙️</span>
+                      <div class="recorder-status" id="recorder-status-text" aria-live="polite">Graba una nota de voz explicando tu solución.</div>
+                      <div class="simulated-wave" id="audio-wave" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <div class="timer-display" id="recorder-timer" aria-hidden="true">00:00</div>
+                    </div>
+                    <div class="recorder-controls">
+                      <button type="button" class="btn btn-danger" id="rec-start-btn" onclick="startAudioRecording()" aria-label="Iniciar grabación de audio">🔴 Iniciar Grabación</button>
+                      <button type="button" class="btn btn-secondary hidden" id="rec-stop-btn" onclick="stopAudioRecording()" aria-label="Detener grabación de audio">⏹ Detener</button>
+                      <button type="button" class="btn btn-primary hidden" id="rec-play-btn" onclick="playRecordedAudio()" aria-label="Reproducir audio grabado">▶ Escuchar Grabación</button>
+                      <button type="button" class="btn btn-secondary hidden" id="rec-reset-btn" onclick="resetAudioRecording()" aria-label="Borrar grabación para empezar de nuevo">🔄 Borrar</button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Alerta de Validación / Estado (Accesibilidad) -->
+              <div id="delivery-validation-alert" class="validation-alert-box hidden" role="alert" aria-live="assertive">
+                <!-- Se llena mediante JS con iconos [!] -->
+              </div>
+
+              <!-- Acciones de Envío -->
+              <div class="form-submit-actions">
+                <button type="submit" class="btn btn-primary btn-lg">🚀 Enviar Entrega Académica</button>
+                <button type="reset" class="btn btn-secondary btn-lg" onclick="resetDeliveryForm()">Limpiar Formulario</button>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
+
+        <!-- 4. VISTA: FOROS DE DEBATE BASADOS EN ROLES -->
+        <section id="view-foros" class="content-section" aria-labelledby="foros-heading">
+          <div class="section-header">
+            <h2 id="foros-heading">Foro de Debate Metodológico</h2>
+            <p class="section-description">Participa en hilos temáticos adoptando un rol asignado para fomentar metodologías activas.</p>
+          </div>
+
+          <div class="forum-layout">
+            <!-- Selector de Hilos de Discusión -->
+            <div class="forum-threads-nav" role="navigation" aria-label="Hilos de discusión del foro">
+              <h3>Hilos de Discusión</h3>
+              <ul class="thread-list">
+                <li>
+                  <button class="thread-item-btn active-thread" onclick="switchThread(1)" aria-current="true">
+                    <span class="thread-title">Daltonismo y contraste en interfaces virtuales</span>
+                    <span class="thread-meta">2 Respuestas recientes</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="thread-item-btn" onclick="switchThread(2)">
+                    <span class="thread-title">Mapeo de recursos locales para energías limpias</span>
+                    <span class="thread-meta">1 Respuesta reciente</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Contenido del Hilo Activo -->
+            <article class="forum-thread-content" aria-labelledby="active-thread-title">
+              <h3 id="active-thread-title">Hilos de Debate</h3>
+
+              <!-- Lista de Mensajes del Foro -->
+              <div class="forum-messages-list" id="forum-messages-container" aria-live="polite">
+                <!-- Generado dinámicamente por JS con tarjetas de roles -->
+              </div>
+
+              <!-- Formulario de Respuesta -->
+              <form id="forum-reply-form" class="forum-reply-form" onsubmit="handleForumSubmit(event)">
+                <h4>Añadir Respuesta al Hilo</h4>
+                <p class="reply-guideline">Tu respuesta se publicará bajo tu rol actual de <strong>Investigadora</strong>.</p>
+                
+                <div class="form-group">
+                  <label for="forum-reply-text">Tu aportación al debate:</label>
+                  <textarea id="forum-reply-text" rows="4" required placeholder="Escribe tu argumento aportando datos o cuestionando ideas anteriores con respeto..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Enviar Respuesta</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer role="contentinfo" class="app-footer">
+      <div class="footer-links">
+        <a href="javascript:void(0)" onclick="alert('Esta plataforma cumple con los criterios de accesibilidad WCAG 2.1 nivel AA y AAA.')">Declaración de Accesibilidad</a>
+        <span class="footer-divider" aria-hidden="true">|</span>
+        <a href="javascript:void(0)" onclick="alert('Sistema de Aula Virtual Inclusiva - Desarrollado bajo metodologías de aprendizaje colaborativo activo.')">Ayuda y Soporte</a>
+      </div>
+      <p class="copyright">&copy; 2026 Aula Virtual Inclusiva. Diseñado para no dejar a nadie atrás.</p>
+    </footer>
+
+  </div>
+
+  <!-- PANEL DE ACCESIBILIDAD (WIDGET FLOTANTE RADICALMENTE ACCESIBLE) -->
+  <section class="accessibility-widget" role="region" aria-label="Ajustes de Accesibilidad">
+    <!-- Botón activador fijo -->
+    <button id="acc-widget-toggle" class="acc-toggle-btn" aria-expanded="false" aria-controls="acc-widget-menu" onclick="toggleAccWidget()" aria-label="Abrir panel de accesibilidad y ajustes visuales">
+      <span class="acc-btn-icon" aria-hidden="true">♿</span>
+      <span class="acc-btn-text">Ajustes Accesibilidad</span>
+    </button>
+
+    <!-- Menú desplegable flotante -->
+    <div id="acc-widget-menu" class="acc-menu-card hidden" role="dialog" aria-modal="false" aria-label="Ajustes visuales y de lectura">
+      <div class="acc-menu-header">
+        <h3>Ajustes de Accesibilidad</h3>
+        <button class="close-acc-btn" onclick="toggleAccWidget()" aria-label="Cerrar panel de accesibilidad">✕</button>
+      </div>
+      
+      <div class="acc-menu-body">
+        <!-- 1. Ajuste de Contraste -->
+        <fieldset class="acc-fieldset">
+          <legend>Tema y Contraste</legend>
+          <div class="acc-btn-group">
+            <button class="acc-opt-btn active" id="theme-light-btn" onclick="setTheme('light')" aria-label="Activar Modo Claro">☀️ Claro</button>
+            <button class="acc-opt-btn" id="theme-dark-btn" onclick="setTheme('dark')" aria-label="Activar Modo Oscuro">🌙 Oscuro</button>
+            <button class="acc-opt-btn" id="theme-high-btn" onclick="setTheme('high-contrast')" aria-label="Activar Modo Alto Contraste">👁️ Contraste</button>
+          </div>
+        </fieldset>
+
+        <!-- 2. Ajuste de Tipografía (Dislexia) -->
+        <fieldset class="acc-fieldset">
+          <legend>Fuente y Lectura</legend>
+          <div class="acc-btn-group">
+            <button class="acc-opt-btn active" id="font-standard-btn" onclick="toggleDyslexicFont(false)" aria-label="Usar tipografía estándar legible">Estándar</button>
+            <button class="acc-opt-btn" id="font-dyslexia-btn" onclick="toggleDyslexicFont(true)" aria-label="Usar tipografía para dislexia (irregular y espaciada)">OpenDyslexic</button>
+          </div>
+        </fieldset>
+
+        <!-- 3. Tamaño del Texto -->
+        <fieldset class="acc-fieldset">
+          <legend>Tamaño del Texto</legend>
+          <div class="acc-btn-group">
+            <button class="acc-opt-btn" onclick="adjustTextSize(-1)" aria-label="Disminuir tamaño del texto">- Disminuir</button>
+            <button class="acc-opt-btn" onclick="adjustTextSize(0)" aria-label="Restablecer tamaño predeterminado">Restablecer</button>
+            <button class="acc-opt-btn" onclick="adjustTextSize(1)" aria-label="Aumentar tamaño del texto">+ Aumentar</button>
+          </div>
+        </fieldset>
+
+        <!-- 4. Interlineado de Párrafos -->
+        <fieldset class="acc-fieldset">
+          <legend>Interlineado (Espaciado)</legend>
+          <div class="acc-btn-group">
+            <button class="acc-opt-btn" onclick="adjustLineSpacing(-1)" aria-label="Disminuir espaciado entre líneas">- Disminuir</button>
+            <button class="acc-opt-btn" onclick="adjustLineSpacing(0)" aria-label="Restablecer espaciado predeterminado">Restablecer</button>
+            <button class="acc-opt-btn" onclick="adjustLineSpacing(1)" aria-label="Aumentar espaciado entre líneas">+ Aumentar</button>
+          </div>
+        </fieldset>
+
+        <!-- 5. Herramienta de Lectura por Voz (Simulada para Consignas) -->
+        <fieldset class="acc-fieldset">
+          <legend>Lectura en Voz Alta</legend>
+          <button class="acc-voice-btn" id="consigna-tts-btn" onclick="readConsignaOutLoud()" aria-label="Escuchar la consigna de la actividad mediante voz sintetizada">
+            📢 Leer consigna en voz alta
+          </button>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lógica JavaScript Principal -->
+  <script src="app.js"></script>
+</body>
+</html>

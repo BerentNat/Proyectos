@@ -1,0 +1,20 @@
+# Ignorar proyectos de Marcador TKD (ya subidos o viejos)
+MarcadorTKDII/
+MarcadorTKD - v0.1/
+MarcadorTKD - v0.2/
+MarcadorTKD-v0.0/
+
+# Ignorar dependencias de Node.js, Python y compilaciones en cualquier subcarpeta
+**/node_modules/
+**/dist/
+**/.cache/
+**/scratch/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+
+# Ignorar archivos del sistema y logs
+.DS_Store
+Thumbs.db
+*.log

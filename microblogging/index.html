@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storytime - Microblogging Educativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navbar">
+        <div class="nav-content">
+          <h1 class="logo">Storytime<span>//Lab</span></h1>
+          <div class="nav-actions">
+            <button id="new-post-btn" class="btn btn-primary">Abro hilo</button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main-layout">
+        <aside class="sidebar-left">
+          <ul class="nav-menu">
+            <li class="active"><a href="#"><span class="icon">🏠</span> Inicio</a></li>
+            <li><a href="#"><span class="icon">🔥</span> Tendencias</a></li>
+            <li><a href="#"><span class="icon">📚</span> Mis Post</a></li>
+          </ul>
+        </aside>
+
+        <section class="feed-container">
+          <div id="feed" class="feed">
+            <!-- Posts will be injected here -->
+          </div>
+        </section>
+
+        <aside class="sidebar-right">
+          <div class="trending-hashtags">
+            <h3># Laboratorio</h3>
+            <ul id="hashtag-list">
+              <li><a href="#" class="hashtag">#ErrorDeSintaxis</a></li>
+              <li><a href="#" class="hashtag">#CableRoto</a></li>
+              <li><a href="#" class="hashtag">#ArduinoNano</a></li>
+              <li><a href="#" class="hashtag">#VoltajeMotor</a></li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <div id="modal-container"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
